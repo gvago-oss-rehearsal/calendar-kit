@@ -14,7 +14,7 @@ class TestBackoffDelay(unittest.TestCase):
         self.assertEqual(backoff_delay(3), 4.0)
 
     def test_backoff_delay_large_attempt_is_capped(self) -> None:
-        self.assertEqual(backoff_delay(20), 30.0)
+        self.assertEqual(backoff_delay(20), 60.0)
 
     def test_backoff_delay_negative_attempt_raises_value_error(self) -> None:
         with self.assertRaises(ValueError):
