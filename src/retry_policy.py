@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 BASE_DELAY_SECONDS = 0.5
-MAX_DELAY_SECONDS = 30.0
+MAX_DELAY_SECONDS = 60.0
 
 
 def backoff_delay(attempt: int, base: float = BASE_DELAY_SECONDS, max_delay: float = MAX_DELAY_SECONDS) -> float:
@@ -14,7 +14,7 @@ def backoff_delay(attempt: int, base: float = BASE_DELAY_SECONDS, max_delay: flo
         >>> backoff_delay(3)
         4.0
         >>> backoff_delay(20)
-        30.0
+        60.0
     """
     if attempt < 0:
         raise ValueError("attempt must be non-negative")
